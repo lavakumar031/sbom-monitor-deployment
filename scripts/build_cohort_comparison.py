@@ -100,7 +100,9 @@ def main():
         "cohorts": [by_cohort[label] for label in labels],
         "top_repositories": top,
     }
-    (output_dir / "cohort_comparison.json").write_text(json.dumps(payload, indent=2), encoding="utf-8")
+    (output_dir / "cohort_comparison.json").write_text(
+        json.dumps(payload, indent=2, default=str), encoding="utf-8"
+    )
 
     def cell(value):
         return html.escape(str(value))
